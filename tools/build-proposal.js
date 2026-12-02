@@ -142,9 +142,27 @@ while (i < lines.length) {
     continue;
   }
 
+
+  /* images (one or more consecutive) */
+  const imgRe = /^!\[([^\]]*)\]\(([^)]+)\)$/;
+  if (imgRe.test(line.trim())) {
+    const figs = [];
+    while (i < lines.length && imgRe.test(lines[i].trim())) {
+      const m = lines[i].trim().match(imgRe);
+      figs.push({ alt: m[1], src: m[2] });
+      i++;
+    }
+    const width = figs.length === 1 ? 150 : 200;
+    const htmlFigs = figs.map((f) =>
+      `<figure><img src="${f.src}" alt="${f.alt}" width="${width}"><figcaption>${inline(f.alt)}</figcaption></figure>`
+    ).join('');
+    out.push(`<div class="shots${figs.length === 1 ? ' shots--single' : ''}">${htmlFigs}</div>`);
+    continue;
+  }
+
   /* paragraph (consecutive non-blank lines) */
   const para = [];
-  while (i < lines.length && lines[i].trim() && !/^(#{1,4}\s|\||[-*]\s|\d+\.\s|>|---+$)/.test(lines[i].trim())) {
+  while (i < lines.length && lines[i].trim() && !/^(#{1,4}\s|\||[-*]\s|\d+\.\s|>|---+$|!\[)/.test(lines[i].trim())) {
     para.push(lines[i].trim());
     i++;
   }
@@ -271,6 +289,34 @@ const html = `<!DOCTYPE html>
     border-left: 3pt solid var(--saffron);
     background: #fffaf2;
     color: #5a4520;
+  }
+
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10pt;
+    margin: 12pt 0 16pt;
+    page-break-inside: avoid;
+  }
+  .shots--single { grid-template-columns: 150pt; }
+  .shots figure { margin: 0; }
+  .shots img {
+    width: 100%;
+    height: auto;
+    border-radius: 5pt;
+    border: 0.8pt solid #d3ddec;
+    display: block;
+  }
+  .shots figcaption {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 7.6pt;
+    line-height: 1.35;
+    color: var(--muted);
+    margin-top: 3pt;
+  }
+
+  @media screen and (max-width: 700px) {
+    .shots { grid-template-columns: 1fr; }
   }
 
   @media print {

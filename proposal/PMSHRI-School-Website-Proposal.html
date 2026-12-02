@@ -107,6 +107,34 @@
     color: #5a4520;
   }
 
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10pt;
+    margin: 12pt 0 16pt;
+    page-break-inside: avoid;
+  }
+  .shots--single { grid-template-columns: 150pt; }
+  .shots figure { margin: 0; }
+  .shots img {
+    width: 100%;
+    height: auto;
+    border-radius: 5pt;
+    border: 0.8pt solid #d3ddec;
+    display: block;
+  }
+  .shots figcaption {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 7.6pt;
+    line-height: 1.35;
+    color: var(--muted);
+    margin-top: 3pt;
+  }
+
+  @media screen and (max-width: 700px) {
+    .shots { grid-template-columns: 1fr; }
+  }
+
   @media print {
     body { padding: 0; font-size: 10.4pt; }
     h2 { page-break-after: avoid; }
@@ -136,7 +164,20 @@
 <p>The build includes two parts: a responsive public website (PHP + MySQL) and a password-protected admin panel that lets school staff publish news, notices, events, achievements and photographs themselves, without depending on a developer for every update.</p>
 <p>A complete working demo is already online and can be reviewed before any payment is made: <strong>Live preview:</strong> <a href="https://cytrax07.github.io/Aura-Store-Demo/">https://cytrax07.github.io/Aura-Store-Demo/</a></p>
 <hr>
-<h2>2. Understanding of the requirement</h2>
+<h2>2. Live demo — review the website before you pay</h2>
+<p>A complete working version of the website is already online. Nothing needs to be installed and no login is required: open the link below on a phone or a laptop and judge the design, the navigation and the content yourself.</p>
+<p><strong>Demo link:</strong> <a href="https://cytrax07.github.io/Aura-Store-Demo/">https://cytrax07.github.io/Aura-Store-Demo/</a></p>
+<div class="shots shots--single"><figure><img src="https://raw.githubusercontent.com/cytraX07/Aura-Store-Demo/75fa4671049f63c2c3f573353ccedea633566f8a/proposal/assets/demo-qr.png" alt="Scan to open the demo on a phone" width="150"><figcaption>Scan to open the demo on a phone</figcaption></figure></div>
+<p><strong>What to look at (five minutes):</strong></p>
+<ul><li>Open the home page on a phone — the menu button, the notice ticker and the admission band.</li><li>Visit <strong>Admissions</strong> — process steps, document checklist, fee table and downloadable forms.</li><li>Open <strong>News &amp; Notices</strong>, then any article — the full update page and related news.</li><li>Try <strong>Facilities</strong>, <strong>Achievements</strong> and <strong>Events</strong> — every card and table is live content.</li><li>Open <strong>Gallery</strong> and tap a photograph — the lightbox viewer.</li><li>Send a message from <strong>Contact</strong> — the enquiry form validates the input before submitting.</li></ul>
+<p><strong>What the demo contains.</strong> Real photographs, text and notices are supplied by the school. Until then the demo runs on representative sample content, so the design can be reviewed and approved without waiting. After approval the same design is filled with the school's own material — nothing about the layout changes.</p>
+<p><strong>Two notes.</strong> The demo reflects the front-end of the website; the admin panel is not published publicly for security reasons and is demonstrated during the training session. If the school network blocks the link, the same site opens offline from <code>Static-Demo/index.html</code> inside the project archive.</p>
+<p><strong>Preview of the visual treatment used across the site:</strong></p>
+<div class="shots shots--single"><figure><img src="https://raw.githubusercontent.com/cytraX07/Aura-Store-Demo/75fa4671049f63c2c3f573353ccedea633566f8a/docs/assets/img/hero-campus.jpg" alt="Home page hero — the campus under the Garhwal Himalaya" width="150"><figcaption>Home page hero — the campus under the Garhwal Himalaya</figcaption></figure></div>
+<div class="shots shots--single"><figure><img src="https://raw.githubusercontent.com/cytraX07/Aura-Store-Demo/75fa4671049f63c2c3f573353ccedea633566f8a/docs/assets/img/smart-class.jpg" alt="Facilities and smart-classroom section" width="150"><figcaption>Facilities and smart-classroom section</figcaption></figure></div>
+<div class="shots shots--single"><figure><img src="https://raw.githubusercontent.com/cytraX07/Aura-Store-Demo/75fa4671049f63c2c3f573353ccedea633566f8a/docs/assets/img/activity.jpg" alt="Sports and campus-life gallery imagery" width="150"><figcaption>Sports and campus-life gallery imagery</figcaption></figure></div>
+<hr>
+<h2>3. Understanding of the requirement</h2>
 <p>The brief asks for a responsive and user-friendly official website that provides information about the school, its facilities, educational activities, announcements, achievements, events and latest news, with contact information and important links.</p>
 <p>Reading between the lines of that brief, a school website has to solve three practical problems:</p>
 <p><strong>For parents and students — clarity.</strong> What is the school, what does it offer, how does admission work, what documents are needed, when is the last date, who do I call? These answers must be reachable in two taps on a phone.</p>
@@ -145,17 +186,17 @@
 <p>The following are treated as requirements for delivery:</p>
 <ul><li>Responsive design for desktop, tablet and mobile devices.</li><li>School information and introduction, including establishment, board affiliation and location.</li><li>Facilities and educational activities sections.</li><li>Admission announcements and admission information, with downloadable forms.</li><li>Achievements and events showcase.</li><li>Latest news and updates, with individual article pages.</li><li>Contact information, enquiry form, map and important links.</li><li>A scalable foundation on PHP and MySQL so the site can grow without a rebuild.</li></ul>
 <hr>
-<h2>3. Proposed solution</h2>
+<h2>4. Proposed solution</h2>
 <p>A ten-page public website with a dynamic content layer and a five-module admin panel.</p>
-<h3>3.1 Site map</h3>
+<h3>4.1 Site map</h3>
 <div class="table-wrap"><table><thead><tr><th>Page</th><th>Purpose</th><th>Content managed from admin</th></tr></thead><tbody><tr><td>Home</td><td>First impression: hero image, school introduction, key statistics, facilities preview, latest news, upcoming events, achievements, gallery</td><td>News, notices, events, achievements, gallery, facilities</td></tr><tr><td>About Us</td><td>History, vision, mission, values, principal's message, school profile table, faculty</td><td>Static content</td></tr><tr><td>Facilities</td><td>All campus facilities — smart classrooms, laboratories, ICT lab, library, sports, water, sanitation, mid-day meal, transport, safety</td><td>Facility list</td></tr><tr><td>Academics</td><td>Programme structure (VI–VIII, IX–X, XI–XII), subject matrix, assessment pattern, learning support</td><td>Static content</td></tr><tr><td>Admissions</td><td>Admission process in four steps, document checklist, fee table, downloadable forms, FAQs</td><td>Downloads list</td></tr><tr><td>Achievements</td><td>Awards, district and state recognition, board result table</td><td>Achievement list</td></tr><tr><td>Events</td><td>Upcoming programmes with date, time and venue, annual calendar</td><td>Event list</td></tr><tr><td>News &amp; Notices</td><td>News listing with article pages, notice board table, pagination</td><td>News + notices</td></tr><tr><td>Photo Gallery</td><td>Campus photographs with lightbox viewer</td><td>Gallery photos</td></tr><tr><td>Contact</td><td>Address, phone, email, office hours, Google Map, enquiry form, department contact table</td><td>Enquiries inbox</td></tr><tr><td>404</td><td>Friendly "page not found" page with a route back to the home page</td><td>—</td></tr></tbody></table></div>
-<h3>3.2 Admin panel (content management)</h3>
+<h3>4.2 Admin panel (content management)</h3>
 <p>Reached at <code>/admin/login.php</code>, protected by username and password.</p>
 <div class="table-wrap"><table><thead><tr><th>Module</th><th>What the school can do</th></tr></thead><tbody><tr><td>Dashboard</td><td>See content counts, unread enquiries and quick actions</td></tr><tr><td>News</td><td>Create, edit, publish or unpublish, and delete news posts with a featured image</td></tr><tr><td>Notices</td><td>Add, edit, hide or delete the one-line notices that scroll across the top of every page</td></tr><tr><td>Events</td><td>Add functions with date, time, venue and description; hide past events</td></tr><tr><td>Achievements</td><td>Record year-wise awards and results</td></tr><tr><td>Gallery</td><td>Upload, caption and delete photographs</td></tr><tr><td>Enquiries</td><td>Read contact-form messages, mark as read and delete them</td></tr></tbody></table></div>
-<h3>3.3 How each requirement in the brief is met</h3>
+<h3>4.3 How each requirement in the brief is met</h3>
 <div class="table-wrap"><table><thead><tr><th>Requirement in the brief</th><th>How this proposal delivers it</th></tr></thead><tbody><tr><td>Responsive and user-friendly website</td><td>Fluid grid with dedicated breakpoints at 1080 px, 900 px and 620 px; tested on Chrome, Firefox, Safari, Edge and Android/iOS browsers; one CSS file, no heavy framework</td></tr><tr><td>School information and introduction</td><td>Dedicated About page with history, vision, mission, values, principal's message and a school profile table</td></tr><tr><td>Facilities and educational activities</td><td>Facilities page with twelve documented facilities; Academics page with streams, subject matrix and assessment pattern</td></tr><tr><td>Admission announcements and information</td><td>Home-page ticker and admission band, a full Admissions page with process, documents, fees, downloads and FAQs</td></tr><tr><td>Achievements and events showcase</td><td>Achievements page with year-wise cards and a board-result table; Events page with upcoming programmes and an annual calendar</td></tr><tr><td>Latest news and updates</td><td>News module with listing, pagination, individual article pages, related updates and an RSS-ready data model</td></tr><tr><td>Contact information and important links</td><td>Contact page with phone, email, address, hours, Google Map embed, department table, footer quick links and social icons</td></tr><tr><td>Robust technical foundation</td><td>PHP 8 + MySQL, PDO prepared statements, CSRF protection, bcrypt passwords, validated image uploads</td></tr></tbody></table></div>
 <hr>
-<h2>4. Design approach</h2>
+<h2>5. Design approach</h2>
 <p><strong>Visual identity.</strong> The palette is drawn from the school and the scheme it belongs to: deep navy for authority, saffron as the accent, green for positive actions and neutral greys for body text. The layout is clean and editorial rather than decorative — large photographs, generous white space and clear typographic hierarchy.</p>
 <p><strong>Typography.</strong> Inter for the interface, Noto Sans Devanagari for Hindi headings so the school name is rendered correctly. System fonts are used as a fallback, so the site remains fast on slow hill-network connections.</p>
 <p><strong>Mobile first.</strong> More than 80% of visitors to a school website arrive on a phone. Navigation collapses into a single button, tables become horizontally scrollable instead of breaking the layout, touch targets are at least 44 px, and images are compressed and lazy-loaded.</p>
@@ -163,44 +204,44 @@
 <p><strong>Speed.</strong> No jQuery, no CSS framework, no page builder. One stylesheet, one small JavaScript file, compressed images and long-lived caching headers — the home page should load in under two seconds on a 4G connection.</p>
 <p><strong>Search engine basics.</strong> Unique title and description per page, Open Graph tags for WhatsApp and Facebook sharing, descriptive <code>alt</code> text, <code>sitemap.xml</code>, <code>robots.txt</code> and HTTPS throughout.</p>
 <hr>
-<h2>5. Technology stack</h2>
+<h2>6. Technology stack</h2>
 <div class="table-wrap"><table><thead><tr><th>Layer</th><th>Technology</th><th>Why</th></tr></thead><tbody><tr><td>Server-side</td><td>PHP 8.0+ (PDO)</td><td>Runs on any shared hosting the school already pays for; no licensing cost</td></tr><tr><td>Database</td><td>MySQL 5.7+ / MariaDB 10.3+</td><td>Standard on cPanel hosting; easy backups through phpMyAdmin</td></tr><tr><td>Mark-up</td><td>HTML5</td><td>Semantic, accessible structure</td></tr><tr><td>Styling</td><td>CSS3 with a responsive grid (Bootstrap-compatible utility patterns)</td><td>Complete control over the visual identity without framework bloat</td></tr><tr><td>Interactivity</td><td>Vanilla JavaScript (ES5-safe)</td><td>No dependency upgrades to maintain; works on older Android browsers</td></tr><tr><td>Icons</td><td>Inline SVG sprite</td><td>No icon-font requests, crisp on all screens</td></tr><tr><td>Maps</td><td>Google Maps embed</td><td>Free, no API key required for the school's use case</td></tr><tr><td>Hosting</td><td>Any Linux shared hosting with PHP + MySQL (e.g. Hostinger, cPanel)</td><td>Lowest possible running cost for a government school</td></tr></tbody></table></div>
 <p>No paid subscription, no proprietary page builder and no lock-in: the school owns the source code and can host it anywhere.</p>
 <hr>
-<h2>6. Deliverables</h2>
+<h2>7. Deliverables</h2>
 <ol><li>Complete website source code (PHP, HTML, CSS, JavaScript) — ready to upload.</li><li>MySQL database schema with sample content (<code>schema.sql</code>), importable through phpMyAdmin.</li><li>Admin panel with a seeded administrator account.</li><li>Downloadable PDFs: admission form, examination time table, school calendar, syllabus summary.</li><li>This proposal, a deployment guide and a short user manual for the office staff.</li><li>Live demo link and the complete project archive (ZIP) for handover.</li><li>One online training session (45–60 minutes) for up to three staff members.</li><li>30 days of post-launch support for bug fixes.</li></ol>
 <hr>
-<h2>7. Project timeline (10 working days)</h2>
+<h2>8. Project timeline (10 working days)</h2>
 <div class="table-wrap"><table><thead><tr><th>Day</th><th>Phase</th><th>Activity</th><th>Output</th></tr></thead><tbody><tr><td>1</td><td>Discovery</td><td>Requirement confirmation, content checklist handed to the school, sitemap sign-off</td><td>Approved sitemap</td></tr><tr><td>2–3</td><td>Design</td><td>Home page and inner-page design in the browser, colour and type system, mobile layout</td><td>Design preview link</td></tr><tr><td>4–6</td><td>Development I</td><td>Public pages: home, about, facilities, academics, admissions, achievements, events</td><td>Working pages</td></tr><tr><td>6–7</td><td>Development II</td><td>News module, gallery, contact form, database integration</td><td>Dynamic pages</td></tr><tr><td>8</td><td>Admin panel</td><td>Login, news, notices, events, achievements, gallery, enquiries inbox</td><td>Working admin panel</td></tr><tr><td>9</td><td>Content &amp; QA</td><td>Sample content entry, responsive testing on real devices, cross-browser checks, form testing, speed and accessibility pass</td><td>QA report</td></tr><tr><td>10</td><td>Launch &amp; handover</td><td>Upload to hosting, database import, HTTPS, final checks, training session, handover of credentials and source archive</td><td>Live website</td></tr></tbody></table></div>
-<p>Milestones: <strong>design approval on day 3</strong>, <strong>development preview on day 6</strong>, <strong>final acceptance on day 10</strong>. The timeline assumes the school's content and hosting credentials are available by day 1 (see §10).</p>
+<p>Milestones: <strong>design approval on day 3</strong>, <strong>development preview on day 6</strong>, <strong>final acceptance on day 10</strong>. The timeline assumes the school's content and hosting credentials are available by day 1 (see §11).</p>
 <hr>
-<h2>8. Commercials</h2>
-<h3>8.1 Project cost</h3>
+<h2>9. Commercials</h2>
+<h3>9.1 Project cost</h3>
 <div class="table-wrap"><table><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody><tr><td>Website design and development (10 pages + admin panel)</td><td>₹12,000</td></tr><tr><td>Database design, content entry and PDF forms</td><td>₹1,500</td></tr><tr><td>Deployment, HTTPS, testing and staff training</td><td>₹1,500</td></tr><tr><td><strong>Total project cost (fixed)</strong></td><td><strong>₹15,000</strong></td></tr></tbody></table></div>
-<p>GST is not applicable on this invoice. No hidden charges: the quoted amount covers everything listed in §6.</p>
-<h3>8.2 Payment schedule</h3>
+<p>GST is not applicable on this invoice. No hidden charges: the quoted amount covers everything listed in §7.</p>
+<h3>9.2 Payment schedule</h3>
 <div class="table-wrap"><table><thead><tr><th>Milestone</th><th>Share</th><th>Amount</th><th>When</th></tr></thead><tbody><tr><td>Booking</td><td>40%</td><td>₹6,000</td><td>On proposal acceptance, to schedule the work</td></tr><tr><td>Design &amp; development preview</td><td>30%</td><td>₹4,500</td><td>On delivery of the working preview link (day 6)</td></tr><tr><td>Final handover</td><td>30%</td><td>₹4,500</td><td>After the website is live and accepted</td></tr></tbody></table></div>
 <p>Payment by UPI or bank transfer. An invoice with the payment reference is issued at every milestone.</p>
-<h3>8.3 Optional services (not included in the fixed price)</h3>
+<h3>9.3 Optional services (not included in the fixed price)</h3>
 <div class="table-wrap"><table><thead><tr><th>Service</th><th>Price</th></tr></thead><tbody><tr><td>Domain registration (.in ≈ ₹500–₹800/yr, .org/.com ≈ ₹900–₹1,500/yr)</td><td>At actual cost + ₹200 handling</td></tr><tr><td>Hosting for one year (1 GB SSD, PHP + MySQL, SSL, daily backup)</td><td>≈ ₹1,500–₹2,500/year, billed at actual</td></tr><tr><td>Additional pages beyond the ten listed (each)</td><td>₹750 per page</td></tr><tr><td>Additional Indian language version of the site</td><td>₹2,000</td></tr><tr><td>Annual maintenance after the free 30 days — updates, backups, security patches, up to 6 content changes/month</td><td>₹2,000 per year</td></tr><tr><td>Online admission enquiry with Excel export and email alerts</td><td>₹1,500</td></tr></tbody></table></div>
 <p>Hosting and domain are billed at actual cost; the school may also use hosting it already owns.</p>
 <hr>
-<h2>9. Quality assurance and acceptance</h2>
+<h2>10. Quality assurance and acceptance</h2>
 <p>Before handover the following checks are performed and reported:</p>
 <p><strong>Functionality</strong> — every navigation link and button; contact form submission stored in the database and visible in the admin inbox; admin login, create, edit and delete flows for each module; image upload within the size limit; pagination and news detail pages.</p>
 <p><strong>Responsive layout</strong> — 360 px, 390 px, 768 px, 1024 px, 1280 px and 1440 px widths on Chrome, Firefox, Edge and Safari; Android and iOS device checks.</p>
 <p><strong>Accessibility</strong> — keyboard-only navigation, focus visibility, image alt text, form labels, colour contrast, heading order.</p>
 <p><strong>Performance</strong> — image compression, lazy loading, caching headers; target under two seconds for the home page on 4G.</p>
 <p><strong>Security</strong> — SQL injection attempt on the contact form, XSS attempt in a news title, CSRF token check, direct access to <code>includes/</code> and <code>database/</code> directories, and a check that admin pages redirect to the login screen when signed out.</p>
-<p>Acceptance is confirmed when the site is live on the school's hosting, the pages listed in §3.1 render correctly on desktop and mobile, and the admin panel allows the office to publish a news item without developer help.</p>
+<p>Acceptance is confirmed when the site is live on the school's hosting, the pages listed in §4.1 render correctly on desktop and mobile, and the admin panel allows the office to publish a news item without developer help.</p>
 <hr>
-<h2>10. What we need from the school</h2>
+<h2>11. What we need from the school</h2>
 <p>To hold the 10-day schedule, the following are required from the school by day 1:</p>
 <ol><li>School photographs (campus, classrooms, activities) — at least 8, preferably 15–20.</li><li>Final text for About, Principal's message, History, Vision and Mission (or approval to use the draft).</li><li>List of facilities, achievements, upcoming events and current notices.</li><li>Admission details: process, documents, last dates, fee position.</li><li>Contact details: phone, email, office hours, map location, any official social pages.</li><li>Hosting and domain credentials (cPanel access), or approval to arrange hosting at cost.</li><li>Name and contact of one staff member who will be trained as the content editor.</li></ol>
 <p>Until the real material arrives, the website is populated with clearly marked sample content so the design can be reviewed and approved without delay.</p>
 <hr>
-<h2>11. Terms and conditions</h2>
-<ol><li><strong>Validity</strong> — this proposal is valid for 15 days from the date on the first page.</li><li><strong>Scope</strong> — the price covers the pages, features and services listed in §3 and §6. Additional</li></ol>
+<h2>12. Terms and conditions</h2>
+<ol><li><strong>Validity</strong> — this proposal is valid for 15 days from the date on the first page.</li><li><strong>Scope</strong> — the price covers the pages, features and services listed in §4 and §7. Additional</li></ol>
 <p>requirements are estimated separately and approved in writing before work begins.</p>
 <ol><li><strong>Revisions</strong> — two rounds of design revisions are included. Further rounds or a change of</li></ol>
 <p>direction after design approval are billed at ₹500 per revision round.</p>
@@ -208,7 +249,7 @@
 <p>supplies, and for holding the right to publish them.</p>
 <ol><li><strong>Timeline</strong> — the 10-day schedule starts on the booking payment and on receipt of content and</li></ol>
 <p>hosting access. Delays in content delivery shift the delivery date accordingly.</p>
-<ol><li><strong>Payment</strong> — milestone payments as per §8.2. Work may be paused if a milestone payment is overdue</li></ol>
+<ol><li><strong>Payment</strong> — milestone payments as per §9.2. Work may be paused if a milestone payment is overdue</li></ol>
 <p>by more than seven days.</p>
 <ol><li><strong>Support</strong> — 30 days of free bug fixing after go-live. Content changes, new features and hosting</li></ol>
 <p>issues after that period are covered by the maintenance option or quoted separately.</p>
@@ -221,7 +262,7 @@
 <ol><li><strong>Third-party services</strong> — domain, hosting, Google Maps and email services are governed by their</li></ol>
 <p>own providers' terms; the developer is not liable for their outages.</p>
 <hr>
-<h2>12. Why this proposal</h2>
+<h2>13. Why this proposal</h2>
 <ul><li><strong>Working demo, not mock-ups.</strong> The live preview link shows every page and the responsive behaviour</li></ul>
 <p>before the first payment.</p>
 <ul><li><strong>Built for a government school.</strong> No paid subscriptions, no page-builder licences; the site runs on</li></ul>
@@ -232,8 +273,8 @@
 <p>never stranded if the relationship ends.</p>
 <p><strong>References:</strong> live demo — <a href="https://cytrax07.github.io/Aura-Store-Demo/">https://cytrax07.github.io/Aura-Store-Demo/</a> ; source archive — provided on handover.</p>
 <hr>
-<h2>13. Acceptance</h2>
-<p>I/we accept the proposal “Website Development — PM SHRI Atal Utkrisht Government Inter College, Guptakashi” for a fixed project cost of <strong>₹15,000</strong>, with the payment schedule in §8.2 and the terms in §11.</p>
+<h2>14. Acceptance</h2>
+<p>I/we accept the proposal “Website Development — PM SHRI Atal Utkrisht Government Inter College, Guptakashi” for a fixed project cost of <strong>₹15,000</strong>, with the payment schedule in §9.2 and the terms in §12.</p>
 <div class="table-wrap"><table><thead><tr><th></th><th>Client</th><th>Developer</th></tr></thead><tbody><tr><td>Name</td><td>Anshu Tiwari</td><td>Affan Raza</td></tr><tr><td>Role</td><td>Project Owner</td><td>Web Developer</td></tr><tr><td>Signature</td><td>______________________</td><td>______________________</td></tr><tr><td>Date</td><td>______________________</td><td>______________________</td></tr></tbody></table></div>
 <hr>
 <h3>Annexure A — Page-by-page content checklist</h3>

@@ -35,7 +35,45 @@ A complete working demo is already online and can be reviewed before any payment
 
 ---
 
-## 2. Understanding of the requirement
+## 2. Live demo — review the website before you pay
+
+A complete working version of the website is already online. Nothing needs to be installed and no
+login is required: open the link below on a phone or a laptop and judge the design, the navigation
+and the content yourself.
+
+**Demo link:** https://cytrax07.github.io/Aura-Store-Demo/
+
+![Scan to open the demo on a phone](https://raw.githubusercontent.com/cytraX07/Aura-Store-Demo/75fa4671049f63c2c3f573353ccedea633566f8a/proposal/assets/demo-qr.png)
+
+**What to look at (five minutes):**
+
+- Open the home page on a phone — the menu button, the notice ticker and the admission band.
+- Visit **Admissions** — process steps, document checklist, fee table and downloadable forms.
+- Open **News & Notices**, then any article — the full update page and related news.
+- Try **Facilities**, **Achievements** and **Events** — every card and table is live content.
+- Open **Gallery** and tap a photograph — the lightbox viewer.
+- Send a message from **Contact** — the enquiry form validates the input before submitting.
+
+**What the demo contains.** Real photographs, text and notices are supplied by the school. Until then
+the demo runs on representative sample content, so the design can be reviewed and approved without
+waiting. After approval the same design is filled with the school's own material — nothing about the
+layout changes.
+
+**Two notes.** The demo reflects the front-end of the website; the admin panel is not published
+publicly for security reasons and is demonstrated during the training session. If the school network
+blocks the link, the same site opens offline from `Static-Demo/index.html` inside the project archive.
+
+**Preview of the visual treatment used across the site:**
+
+![Home page hero — the campus under the Garhwal Himalaya](https://raw.githubusercontent.com/cytraX07/Aura-Store-Demo/75fa4671049f63c2c3f573353ccedea633566f8a/docs/assets/img/hero-campus.jpg)
+
+![Facilities and smart-classroom section](https://raw.githubusercontent.com/cytraX07/Aura-Store-Demo/75fa4671049f63c2c3f573353ccedea633566f8a/docs/assets/img/smart-class.jpg)
+
+![Sports and campus-life gallery imagery](https://raw.githubusercontent.com/cytraX07/Aura-Store-Demo/75fa4671049f63c2c3f573353ccedea633566f8a/docs/assets/img/activity.jpg)
+
+---
+
+## 3. Understanding of the requirement
 
 The brief asks for a responsive and user-friendly official website that provides information about
 the school, its facilities, educational activities, announcements, achievements, events and latest
@@ -68,11 +106,11 @@ The following are treated as requirements for delivery:
 
 ---
 
-## 3. Proposed solution
+## 4. Proposed solution
 
 A ten-page public website with a dynamic content layer and a five-module admin panel.
 
-### 3.1 Site map
+### 4.1 Site map
 
 | Page | Purpose | Content managed from admin |
 | --- | --- | --- |
@@ -88,7 +126,7 @@ A ten-page public website with a dynamic content layer and a five-module admin p
 | Contact | Address, phone, email, office hours, Google Map, enquiry form, department contact table | Enquiries inbox |
 | 404 | Friendly "page not found" page with a route back to the home page | — |
 
-### 3.2 Admin panel (content management)
+### 4.2 Admin panel (content management)
 
 Reached at `/admin/login.php`, protected by username and password.
 
@@ -102,7 +140,7 @@ Reached at `/admin/login.php`, protected by username and password.
 | Gallery | Upload, caption and delete photographs |
 | Enquiries | Read contact-form messages, mark as read and delete them |
 
-### 3.3 How each requirement in the brief is met
+### 4.3 How each requirement in the brief is met
 
 | Requirement in the brief | How this proposal delivers it |
 | --- | --- |
@@ -117,7 +155,7 @@ Reached at `/admin/login.php`, protected by username and password.
 
 ---
 
-## 4. Design approach
+## 5. Design approach
 
 **Visual identity.** The palette is drawn from the school and the scheme it belongs to: deep navy for
 authority, saffron as the accent, green for positive actions and neutral greys for body text. The
@@ -145,7 +183,7 @@ Facebook sharing, descriptive `alt` text, `sitemap.xml`, `robots.txt` and HTTPS 
 
 ---
 
-## 5. Technology stack
+## 6. Technology stack
 
 | Layer | Technology | Why |
 | --- | --- | --- |
@@ -163,7 +201,7 @@ and can host it anywhere.
 
 ---
 
-## 6. Deliverables
+## 7. Deliverables
 
 1. Complete website source code (PHP, HTML, CSS, JavaScript) — ready to upload.
 2. MySQL database schema with sample content (`schema.sql`), importable through phpMyAdmin.
@@ -176,7 +214,7 @@ and can host it anywhere.
 
 ---
 
-## 7. Project timeline (10 working days)
+## 8. Project timeline (10 working days)
 
 | Day | Phase | Activity | Output |
 | --- | --- | --- | --- |
@@ -189,13 +227,13 @@ and can host it anywhere.
 | 10 | Launch & handover | Upload to hosting, database import, HTTPS, final checks, training session, handover of credentials and source archive | Live website |
 
 Milestones: **design approval on day 3**, **development preview on day 6**, **final acceptance on day 10**.
-The timeline assumes the school's content and hosting credentials are available by day 1 (see §10).
+The timeline assumes the school's content and hosting credentials are available by day 1 (see §11).
 
 ---
 
-## 8. Commercials
+## 9. Commercials
 
-### 8.1 Project cost
+### 9.1 Project cost
 
 | Item | Amount |
 | --- | --- |
@@ -205,9 +243,9 @@ The timeline assumes the school's content and hosting credentials are available 
 | **Total project cost (fixed)** | **₹15,000** |
 
 GST is not applicable on this invoice. No hidden charges: the quoted amount covers everything listed
-in §6.
+in §7.
 
-### 8.2 Payment schedule
+### 9.2 Payment schedule
 
 | Milestone | Share | Amount | When |
 | --- | --- | --- | --- |
@@ -217,7 +255,7 @@ in §6.
 
 Payment by UPI or bank transfer. An invoice with the payment reference is issued at every milestone.
 
-### 8.3 Optional services (not included in the fixed price)
+### 9.3 Optional services (not included in the fixed price)
 
 | Service | Price |
 | --- | --- |
@@ -232,7 +270,7 @@ Hosting and domain are billed at actual cost; the school may also use hosting it
 
 ---
 
-## 9. Quality assurance and acceptance
+## 10. Quality assurance and acceptance
 
 Before handover the following checks are performed and reported:
 
@@ -253,13 +291,13 @@ home page on 4G.
 check, direct access to `includes/` and `database/` directories, and a check that admin pages redirect
 to the login screen when signed out.
 
-Acceptance is confirmed when the site is live on the school's hosting, the pages listed in §3.1 render
+Acceptance is confirmed when the site is live on the school's hosting, the pages listed in §4.1 render
 correctly on desktop and mobile, and the admin panel allows the office to publish a news item without
 developer help.
 
 ---
 
-## 10. What we need from the school
+## 11. What we need from the school
 
 To hold the 10-day schedule, the following are required from the school by day 1:
 
@@ -276,10 +314,10 @@ design can be reviewed and approved without delay.
 
 ---
 
-## 11. Terms and conditions
+## 12. Terms and conditions
 
 1. **Validity** — this proposal is valid for 15 days from the date on the first page.
-2. **Scope** — the price covers the pages, features and services listed in §3 and §6. Additional
+2. **Scope** — the price covers the pages, features and services listed in §4 and §7. Additional
    requirements are estimated separately and approved in writing before work begins.
 3. **Revisions** — two rounds of design revisions are included. Further rounds or a change of
    direction after design approval are billed at ₹500 per revision round.
@@ -287,7 +325,7 @@ design can be reviewed and approved without delay.
    supplies, and for holding the right to publish them.
 5. **Timeline** — the 10-day schedule starts on the booking payment and on receipt of content and
    hosting access. Delays in content delivery shift the delivery date accordingly.
-6. **Payment** — milestone payments as per §8.2. Work may be paused if a milestone payment is overdue
+6. **Payment** — milestone payments as per §9.2. Work may be paused if a milestone payment is overdue
    by more than seven days.
 7. **Support** — 30 days of free bug fixing after go-live. Content changes, new features and hosting
    issues after that period are covered by the maintenance option or quoted separately.
@@ -302,7 +340,7 @@ design can be reviewed and approved without delay.
 
 ---
 
-## 12. Why this proposal
+## 13. Why this proposal
 
 - **Working demo, not mock-ups.** The live preview link shows every page and the responsive behaviour
   before the first payment.
@@ -319,11 +357,11 @@ handover.
 
 ---
 
-## 13. Acceptance
+## 14. Acceptance
 
 I/we accept the proposal “Website Development — PM SHRI Atal Utkrisht Government Inter College,
-Guptakashi” for a fixed project cost of **₹15,000**, with the payment schedule in §8.2 and the terms
-in §11.
+Guptakashi” for a fixed project cost of **₹15,000**, with the payment schedule in §9.2 and the terms
+in §12.
 
 | | Client | Developer |
 | --- | --- | --- |
