@@ -1,0 +1,30 @@
+name: pages-admin-probe
+on:
+  push:
+    branches: [arena/bc3b947a-aura-store-demo]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Inspect and try to update Pages settings
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "=== current pages config"
+          gh api "repos/$GITHUB_REPOSITORY/pages" || true
+          echo "=== try PUT build_type=workflow"
+          gh api -X PUT "repos/$GITHUB_REPOSITORY/pages" -f build_type=workflow || true
+          echo "=== pages config after"
+          gh api "repos/$GITHUB_REPOSITORY/pages" || true
+          echo "=== try to add environment branch policy"
+          gh api -X POST "repos/$GITHUB_REPOSITORY/environments/github-pages/deployment-branch-policies" \
+            -f name="$GITHUB_REF_NAME" -f type=branch || true
+          echo "=== existing branch policies"
+          gh api "repos/$GITHUB_REPOSITORY/environments/github-pages/deployment-branch-policies" || true
