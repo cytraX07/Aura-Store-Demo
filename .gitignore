@@ -3,7 +3,8 @@ node_modules/
 tools/phpcheck/
 
 # build staging
-.build/
+.build*/
+.build-proposal/
 
 # deliverable archives (kept in Drive, not in Git)
 *.zip
