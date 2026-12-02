@@ -43,7 +43,7 @@ and the content yourself.
 
 **Demo link:** https://cytrax07.github.io/pmshri-guptakashi-school-website/
 
-![Scan to open the demo on a phone](https://raw.githubusercontent.com/cytraX07/Aura-Store-Demo/75fa4671049f63c2c3f573353ccedea633566f8a/proposal/assets/demo-qr.png)
+![Scan to open the demo on a phone](https://raw.githubusercontent.com/cytraX07/Aura-Store-Demo/412c2387e4724a26e1fbe33313677d401ac2d874/proposal/assets/demo-qr.png)
 
 **What to look at (five minutes):**
 
@@ -65,11 +65,11 @@ blocks the link, the same site opens offline from `Static-Demo/index.html` insid
 
 **Preview of the visual treatment used across the site:**
 
-![Home page hero — the campus under the Garhwal Himalaya](https://raw.githubusercontent.com/cytraX07/Aura-Store-Demo/75fa4671049f63c2c3f573353ccedea633566f8a/docs/assets/img/hero-campus.jpg)
+![Home page hero — the campus under the Garhwal Himalaya](https://raw.githubusercontent.com/cytraX07/Aura-Store-Demo/412c2387e4724a26e1fbe33313677d401ac2d874/docs/assets/img/hero-campus.jpg)
 
-![Facilities and smart-classroom section](https://raw.githubusercontent.com/cytraX07/Aura-Store-Demo/75fa4671049f63c2c3f573353ccedea633566f8a/docs/assets/img/smart-class.jpg)
+![Facilities and smart-classroom section](https://raw.githubusercontent.com/cytraX07/Aura-Store-Demo/412c2387e4724a26e1fbe33313677d401ac2d874/docs/assets/img/smart-class.jpg)
 
-![Sports and campus-life gallery imagery](https://raw.githubusercontent.com/cytraX07/Aura-Store-Demo/75fa4671049f63c2c3f573353ccedea633566f8a/docs/assets/img/activity.jpg)
+![Sports and campus-life gallery imagery](https://raw.githubusercontent.com/cytraX07/Aura-Store-Demo/412c2387e4724a26e1fbe33313677d401ac2d874/docs/assets/img/activity.jpg)
 
 ---
 
