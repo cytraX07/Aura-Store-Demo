@@ -6,6 +6,9 @@ plus a PHP/MySQL admin panel so school staff can publish news, notices, events, 
 without touching code.
 
 > **Live demo:** https://cytrax07.github.io/Aura-Store-Demo/
+> **Pages deployment:** `.github/workflows/deploy-pages.yml` publishes `docs/` on every push.
+> If the site still shows an older build, set **Settings → Pages → Build and deployment → Source = GitHub Actions**
+> once, then re-run the workflow (Actions → *Deploy school website demo to GitHub Pages* → Re-run).
 > **Stack:** PHP 8 · MySQL · HTML5 · CSS3 · JavaScript (vanilla) · Bootstrap-style responsive grid
 
 ---
