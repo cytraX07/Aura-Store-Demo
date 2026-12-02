@@ -31,7 +31,7 @@ admin panel that lets school staff publish news, notices, events, achievements a
 themselves, without depending on a developer for every update.
 
 A complete working demo is already online and can be reviewed before any payment is made:
-**Live preview:** https://cytrax07.github.io/Aura-Store-Demo/
+**Live preview:** https://cytrax07.github.io/pmshri-guptakashi-school-website/
 
 ---
 
@@ -41,7 +41,7 @@ A complete working version of the website is already online. Nothing needs to be
 login is required: open the link below on a phone or a laptop and judge the design, the navigation
 and the content yourself.
 
-**Demo link:** https://cytrax07.github.io/Aura-Store-Demo/
+**Demo link:** https://cytrax07.github.io/pmshri-guptakashi-school-website/
 
 ![Scan to open the demo on a phone](https://raw.githubusercontent.com/cytraX07/Aura-Store-Demo/75fa4671049f63c2c3f573353ccedea633566f8a/proposal/assets/demo-qr.png)
 
@@ -352,7 +352,7 @@ design can be reviewed and approved without delay.
 - **Documented handover.** Deployment guide, database schema and a support window, so the school is
   never stranded if the relationship ends.
 
-**References:** live demo — https://cytrax07.github.io/Aura-Store-Demo/ ; source archive — provided on
+**References:** live demo — https://cytrax07.github.io/pmshri-guptakashi-school-website/ ; source archive — provided on
 handover.
 
 ---

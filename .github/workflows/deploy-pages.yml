@@ -1,9 +1,8 @@
-name: Deploy school website demo to GitHub Pages
+name: Deploy website to GitHub Pages
 
 on:
   push:
     branches:
-      - arena/bc3b947a-aura-store-demo
       - main
   workflow_dispatch:
 
