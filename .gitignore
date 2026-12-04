@@ -1,0 +1,18 @@
+# dependencies / build tooling
+node_modules/
+tools/phpcheck/
+
+# build staging
+.build*/
+.build-proposal/
+
+# deliverable archives (kept in Drive, not in Git)
+*.zip
+
+# runtime uploads (keep the folder, ignore its contents)
+php-app/assets/uploads/*
+!php-app/assets/uploads/.gitkeep
+
+# OS noise
+.DS_Store
+Thumbs.db
